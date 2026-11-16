@@ -1,9 +1,20 @@
 import { Router } from 'express';
-import { getUserById, getUsers } from '../controllers/users.js';
+import {
+  createUser,
+  getCurrentUser,
+  getUserById,
+  getUsers,
+  updateAvatar,
+  updateProfile,
+} from '../controllers/users.js';
 
 const usersRouter = Router();
 
 usersRouter.get('/', getUsers);
-usersRouter.get('/:userId', getUserById);
+usersRouter.get('/me', getCurrentUser);
+usersRouter.patch('/me', updateProfile);
+usersRouter.patch('/me/avatar', updateAvatar);
+usersRouter.get('/:id', getUserById);
+usersRouter.post('/', createUser);
 
 export { usersRouter };
